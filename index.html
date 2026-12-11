@@ -8,14 +8,14 @@
 <meta name="robots" content="noindex">
 <style>
   :root{
-    --ink:#1f2a24; --muted:#5b6b62; --leaf:#2f6b4f; --leaf-dark:#22503a;
+    --ink:#1f2a24; --muted:#5b6b62; --leaf:#2f6b4f; --leaf-dark:#1d4633;
     --sun:#e8b04a; --paper:#fbf8f1; --card:#ffffff; --line:#e6e0d2;
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;color:var(--ink);background:var(--paper);line-height:1.6}
   .sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   a{color:var(--leaf)}
-  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
   .draft{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 12px}
   .draft a{color:var(--sun)}
   header.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
@@ -24,16 +24,22 @@
   .btn{display:inline-block;background:var(--leaf);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;font-size:17px}
   .btn:hover{background:var(--leaf-dark)}
   .btn.small{padding:9px 18px;font-size:15px}
-  .btn.ghost{background:transparent;color:var(--leaf);border:2px solid var(--leaf)}
-  .hero{position:relative;color:#fff;border-radius:18px;overflow:hidden;margin:8px 0 40px;
-        background:#22503a url("https://assets.skool.com/f/0f4a9412ebf447d9b19ed686d15e6110/d328a01cc3f440c9be81f7b3efce62a5e89963953c3d4315bc6282a025b432b8.jpg") center/cover}
-  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,40,30,.88),rgba(20,40,30,.55) 60%,rgba(20,40,30,.25))}
-  .hero .inner{position:relative;padding:64px 40px;max-width:620px}
+  .btn.sun{background:var(--sun);color:var(--ink)}
+  .btn.sun:hover{background:#f0c46a}
+  .link{font-weight:700;text-decoration:none}
+
+  /* Hero: plain color, no busy photo behind the words */
+  .hero{background:linear-gradient(135deg,#1d4633 0%,#2f6b4f 100%);color:#fff;border-radius:18px;margin:8px 0 40px;
+        display:grid;grid-template-columns:1fr 260px;gap:36px;align-items:center;padding:56px 48px}
   .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--sun);font-weight:700}
-  h1{font-size:44px;line-height:1.12;margin:10px 0 16px}
-  .hero p{font-size:19px;margin:0 0 26px;opacity:.95}
-  .facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-size:15px;opacity:.95}
+  h1{font-size:46px;line-height:1.1;margin:10px 0 16px}
+  .hero p{font-size:19px;margin:0 0 26px;color:#e9f1ec}
+  .hero .portrait{text-align:center}
+  .hero .portrait img{width:240px;height:240px;border-radius:50%;object-fit:cover;border:6px solid rgba(255,255,255,.18);background:#2f6b4f}
+  .hero .portrait small{display:block;margin-top:10px;font-size:14px;color:#cfe0d6}
+  .facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-size:15px;color:#e9f1ec}
   .facts b{color:var(--sun)}
+
   h2{font-size:30px;margin:0 0 8px}
   .lead{color:var(--muted);font-size:18px;margin:0 0 26px}
   section{padding:36px 0}
@@ -42,23 +48,41 @@
   .card h3{margin:6px 0 6px;font-size:20px}
   .card p{margin:0;color:var(--muted);font-size:16px}
   .icon{font-size:28px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+  .tag.free{background:#e3f1e8;color:var(--leaf-dark)}
+  .tag.paid{background:#fff1d6;color:#8a5a00}
+  .tag.vip{background:#ece6f5;color:#4b3a6b}
+  .card ul{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+  .price{font-size:15px;margin-top:12px;color:var(--ink)}
+
+  blockquote{margin:0;padding:28px 32px;background:#fff;border-left:6px solid var(--sun);border-radius:0 14px 14px 0;font-size:22px;line-height:1.45}
+  blockquote cite{display:block;margin-top:10px;font-size:15px;font-style:normal;color:var(--muted)}
+
   .fit li{margin:6px 0}
-  .about{display:grid;grid-template-columns:160px 1fr;gap:28px;align-items:start}
-  .about img{width:160px;height:160px;border-radius:50%;object-fit:cover;background:var(--line);border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
   .steps{counter-reset:s;list-style:none;padding:0;margin:0}
   .steps li{counter-increment:s;position:relative;padding:0 0 18px 54px}
   .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:50%;
        background:var(--sun);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center}
+
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .about .card p{color:var(--ink)}
+  .place{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .place img{width:100%;height:100%;min-height:240px;object-fit:cover;background:#d9cbb0}
+  .place div{padding:26px}
+
   .post{display:block;text-decoration:none;color:inherit}
   .post .meta{font-size:14px;color:var(--muted)}
-  .cta{background:var(--leaf);color:#fff;border-radius:18px;padding:44px 32px;text-align:center;margin:20px 0 40px}
-  .cta .btn{background:var(--sun);color:var(--ink)}
+  .cta{background:var(--leaf-dark);color:#fff;border-radius:18px;padding:44px 32px;text-align:center;margin:20px 0 40px}
   .guess{background:#fff6dc;border-bottom:2px dotted var(--sun);padding:0 3px}
   footer{color:var(--muted);font-size:14px;padding:24px 0 40px;border-top:1px solid var(--line)}
-  @media (max-width:640px){
+  footer nav a{margin-right:16px}
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;padding:40px 24px;text-align:left}
+    .hero .portrait{order:-1;text-align:left}
+    .hero .portrait img{width:120px;height:120px}
+    .hero .portrait small{display:none}
     h1{font-size:34px}
-    .hero .inner{padding:44px 24px}
-    .about{grid-template-columns:1fr}
+    .about,.place{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -78,110 +102,172 @@
     <a class="btn small" href="https://www.skool.com/teemingtogether/about">Join free</a>
   </header>
 
+  <!-- HERO -->
   <div class="hero">
-    <div class="inner">
+    <div>
       <div class="eyebrow sans">A free community · led by an evolutionary biologist</div>
       <h1>Bring a big vision to life using life's proven patterns.</h1>
-      <p>Living systems have spent 3.8 billion years solving the problems your team, business or project faces right now: scarce resources, constant change, and the need to work together. Teeming Together is where we learn those patterns and put them to work.</p>
-      <a class="btn sans" href="https://www.skool.com/teemingtogether/about">Join Teeming Together, free</a>
+      <p>For nearly four billion years, living systems have found their way through scarcity, change and uncertainty. Join Dr. Tamsin Woolley-Barker and a community of builders learning to do the same, starting with her new book, free to read inside.</p>
+      <a class="btn sun sans" href="https://www.skool.com/teemingtogether/about">Join free and start reading</a>
       <div class="facts sans">
         <span><b>414</b> members</span>
         <span><b>Free</b> to join</span>
-        <span><b>Weekly</b> live lab, recorded</span>
+        <span><b>New book</b> chapters inside</span>
       </div>
+    </div>
+    <div class="portrait">
+      <img src="https://images.squarespace-cdn.com/content/v1/623bc1e8dbd1e3318fa7b790/1648425633122-SPQKST2KKATTD5FV1B2L/_DSF7489.jpg?format=500w" alt="Dr. Tamsin Woolley-Barker">
+      <small class="sans">Dr. Tamsin Woolley-Barker<br>Evolutionary biologist · Author of <i>TEEMING</i></small>
     </div>
   </div>
 
+  <!-- QUOTE -->
+  <section>
+    <blockquote>
+      "We can't know the future. But fortunately, life has never depended on prediction."
+      <cite class="sans">Tamsin, in her welcome post to the community</cite>
+    </blockquote>
+  </section>
+
+  <!-- WHO -->
   <section>
     <h2>Is this for you?</h2>
-    <p class="lead">You'll feel at home here if you…</p>
+    <p class="lead">You're here because you're bringing something into the world. Maybe it's…</p>
     <ul class="fit">
-      <li>have a big vision for an organization, a project or your own life, and it feels stuck;</li>
-      <li>keep hearing "How do I get my clients or my organization to do this kind of work?" and want better answers;</li>
-      <li>are curious how ants, forests and other superorganisms organize without a boss, and what that means for people;</li>
-      <li>work in <span class="guess" title="Guess: audience inferred, not stated on Skool">design, leadership, sustainability, consulting or biomimicry</span>.</li>
+      <li>a vision, a venture or a body of work that feels stuck;</li>
+      <li>a team, a community, an organization or a place you're trying to grow;</li>
+      <li>a new chapter of life;</li>
+      <li>or the question Tamsin hears most: "How do I get my clients or my organization to do this kind of work?"</li>
     </ul>
   </section>
 
+  <!-- WHAT'S INSIDE -->
   <section>
-    <h2>What you get when you join</h2>
-    <p class="lead">Everything below is already happening inside the community.</p>
+    <h2>What's inside</h2>
+    <p class="lead">Start free. Go deeper when you're ready.</p>
     <div class="grid">
       <div class="card">
-        <div class="icon">🔬</div>
-        <h3>Weekly Live Lab</h3>
-        <p>A 90-minute live session each week. Can't make it? It's recorded.</p>
+        <span class="tag free sans">Free</span>
+        <h3>📖 Teeming with Life: The Reader</h3>
+        <p>Read excerpts from Tamsin's new books as she releases them, starting with Part 1, "Life Mind." Evolutionary biology, field stories and a practical design approach, with room to share your own insights.</p>
       </div>
       <div class="card">
-        <div class="icon">📖</div>
-        <h3>The new book, as it's released</h3>
-        <p>Read sections in the Classroom as Tamsin publishes them, starting with Part 1, "Life Mind," and talk them through with others.</p>
+        <span class="tag free sans">Free</span>
+        <h3>🌱 The community</h3>
+        <p>Introduce yourself and your vision, ask questions, and find collaborators, gatherings and opportunities. Plus short video lessons like the 25-minute mini masterclass.</p>
       </div>
       <div class="card">
-        <div class="icon">🎬</div>
-        <h3>Mini masterclasses</h3>
-        <p>Short video lessons, like the 25-minute introduction to the 8-week Living Design Lab.</p>
+        <span class="tag free sans">Free</span>
+        <h3>🔬 Weekly Live Lab</h3>
+        <p>A 90-minute live session each week, recorded if you can't make it. <span class="guess" title="Guess: confirm whether free members can attend">Open to all members</span>.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:18px">
+      <div class="card">
+        <span class="tag paid sans">Premium</span>
+        <h3>Living Design Lab</h3>
+        <p>An 8-week intensive for bringing your big vision, project or challenge to life.</p>
+        <ul>
+          <li>Self-paced videos and workbook</li>
+          <li>Weekly Labs and office hours</li>
+          <li>Your own Living Design Review</li>
+          <li>Leave with a Living Design Brief and a Certificate of Completion from BILD</li>
+        </ul>
+        <div class="price sans"><b>$1,950</b> · limited BILD Fellowships available</div>
       </div>
       <div class="card">
-        <div class="icon">🌱</div>
-        <h3>A community of builders</h3>
-        <p>Introduce your vision, ask questions, and find collaborators and gatherings.</p>
+        <span class="tag vip sans">For organizations</span>
+        <h3>TEEMING Up</h3>
+        <p>Private cohorts for teams and organizations. Custom packages: get in touch.</p>
+      </div>
+      <div class="card">
+        <span class="tag vip sans">VIP</span>
+        <h3>Culture Knot Intensive</h3>
+        <p><span class="guess" title="No public description on Skool yet">Description coming soon.</span></p>
       </div>
     </div>
   </section>
 
+  <!-- HOW IT WORKS -->
   <section>
-    <h2>How it works</h2>
-    <p class="lead">The Teeming Transformation, in three moves.</p>
+    <h2>How Living Design works</h2>
+    <p class="lead">A structured way of thinking, borrowed from how life grows.</p>
     <ol class="steps">
-      <li><b>Map the whole system.</b> See your organization or project the way a biologist sees an ecosystem.</li>
-      <li><b>Find the leverage.</b> Spot where small changes can unlock big flows.</li>
-      <li><b>Create the conditions.</b> Set things up so your vision can grow on its own, the way living systems do.</li>
+      <li><b>Map the whole system.</b> See your challenge within its web of relationships, resources and constraints, the way a biologist sees an ecosystem.</li>
+      <li><b>Find the leverage.</b> Spot the limiting factors, the untapped capacities, and where small shifts could have big effects.</li>
+      <li><b>Create the conditions.</b> Life creates conditions conducive to life. Set things up so your vision can grow.</li>
     </ol>
   </section>
 
+  <!-- ABOUT -->
   <section>
+    <h2>Meet your guide</h2>
+    <p class="lead">Dr. Tamsin Woolley-Barker</p>
     <div class="about">
-      <img src="https://assets.skool.com/skool/09718ce2ae714ee49a50acadc115d3ab.png" alt="Dr. Tamsin Woolley-Barker">
-      <div>
-        <h2>Meet your guide</h2>
-        <p><b>Dr. Tamsin Woolley-Barker</b> is an evolutionary biologist, biomimic, and author of <i>TEEMING: How Superorganisms Work to Build Infinite Wealth in a Finite World</i>. She helps leaders and organizations borrow the strategies that let living systems adapt, organize and collaborate under real constraints.</p>
-        <p class="sans" style="font-size:15px"><a href="https://teemlab.com">More about Tamsin's work at teemlab.com →</a></p>
+      <div class="card">
+        <p>Tamsin is an evolutionary biologist known for her research on baboon social evolution, a leading voice in biomimicry, and the author of <i>TEEMING: How Superorganisms Work to Build Infinite Wealth in a Finite World</i>.</p>
+        <p style="margin-top:12px">Since 2012 she has helped a global and Fortune 100 clientele borrow nature's strategies for adapting, organizing and collaborating. She founded TEEMLab and directs the Borrego Institute for Living Design, a nonprofit field school in the California desert.</p>
+        <p class="sans" style="margin-top:12px;font-size:15px"><a class="link" href="https://www.teemlab.com/dr-tamsin">More about Tamsin →</a></p>
+      </div>
+      <div class="card">
+        <p style="font-size:20px;line-height:1.45">"The most important business book of the 21st century."</p>
+        <p class="sans" style="margin-top:8px;font-size:15px;color:var(--muted)">Verne Harnish, founder of EO and author of <i>Scaling Up</i>, on <i>TEEMING</i></p>
+        <p class="sans" style="margin-top:18px;font-size:15px"><a class="link" href="https://www.amazon.com/dp/B09M58PDBG">Get TEEMING on Amazon →</a></p>
       </div>
     </div>
   </section>
 
+  <!-- PLACE -->
+  <section>
+    <div class="place">
+      <img src="https://images.squarespace-cdn.com/content/v1/623bc1e8dbd1e3318fa7b790/fc315b6e-e6c9-463a-9daf-bad3fe6045e7/IMG-6069.jpg?format=1000w" alt="The Borrego Institute's desert land in Borrego Springs, California">
+      <div>
+        <span class="tag free sans">In person</span>
+        <h3 style="font-size:24px;margin:10px 0 8px">Living Design has a home</h3>
+        <p>The Borrego Institute for Living Design (BILD) is a 501(c)(3) field school on 86 acres of desert in Borrego Springs, California, at the meeting of four canyons. It's critical habitat for endangered Peninsular bighorn sheep, under an International Dark Sky. Come for a retreat, stay in the ranch house, or camp under the stars.</p>
+        <p class="sans" style="margin-top:12px;font-size:15px"><a class="link" href="https://borregoinstituteforlivingdesign.org/">Visit the BILD →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- START HERE -->
   <section>
     <h2>Start here</h2>
     <p class="lead">Three posts that show what the community is about.</p>
     <div class="grid">
+      <a class="card post" href="https://www.skool.com/teemingtogether/welcome-to-teeming-together">
+        <div class="meta sans">Welcome</div>
+        <h3>Welcome to Teeming Together</h3>
+        <p>What we do here, and why life never depended on prediction.</p>
+      </a>
       <a class="card post" href="https://www.skool.com/teemingtogether">
-        <div class="meta sans">Pinned · Introductions and Visions</div>
+        <div class="meta sans">Pinned · Most asked</div>
         <h3>How Can I Convince Them?</h3>
-        <p>The question Tamsin hears most, and how to get your clients or organization on board.</p>
+        <p>How to bring clients or your organization along: grow the conditions rather than push harder.</p>
       </a>
       <a class="card post" href="https://www.skool.com/teemingtogether">
-        <div class="meta sans">Pinned · Video</div>
+        <div class="meta sans">Pinned · 25-min video</div>
         <h3>Mini Masterclass Drop for you</h3>
-        <p>A 25-minute introduction to the 8-week Living Design Lab.</p>
-      </a>
-      <a class="card post" href="https://www.skool.com/teemingtogether">
-        <div class="meta sans">Introductions and Visions</div>
-        <h3>Introduce yourself and your vision</h3>
-        <p>Say hello, share what you're building, and help pick the Live Lab time.</p>
+        <p>A taste of the 8-week Living Design Lab.</p>
       </a>
     </div>
   </section>
 
   <div class="cta">
     <h2>Bring your big vision. Let's make it flow.</h2>
-    <p style="opacity:.9;margin:0 0 22px">Free to join. Come to a Live Lab this week.</p>
-    <a class="btn sans" href="https://www.skool.com/teemingtogether/about">Join Teeming Together</a>
+    <p style="opacity:.9;margin:0 0 22px">Free to join. Start reading the new book today.</p>
+    <a class="btn sun sans" href="https://www.skool.com/teemingtogether/about">Join Teeming Together</a>
   </div>
 
   <footer class="sans">
-    Draft preview built from the community's public Skool pages. Text highlighted <span class="guess">like this</span> is a guess to confirm with Tamsin.
-    Images load from Skool's public servers. <a href="notes.html">Notes on the changes</a>.
+    <nav style="margin-bottom:10px">
+      <a href="https://www.skool.com/teemingtogether">Teeming Together on Skool</a>
+      <a href="https://www.teemlab.com">TEEMLab</a>
+      <a href="https://borregoinstituteforlivingdesign.org/">Borrego Institute for Living Design</a>
+    </nav>
+    Draft preview built only from Tamsin's public Skool pages, teemlab.com and borregoinstituteforlivingdesign.org. Text highlighted <span class="guess">like this</span> is a guess to confirm with Tamsin.
+    Images load from her existing sites. <a href="notes.html">Notes on the changes</a>.
   </footer>
 </div>
 </body>
